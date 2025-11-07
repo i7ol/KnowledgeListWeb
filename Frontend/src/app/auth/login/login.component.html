@@ -1,0 +1,220 @@
+<!-- 
+<div class="login-card">
+  <div class="login-header">
+    <div class="logo"><div class="logo-square"></div></div>
+    <h2>Sign In</h2>
+    <p>Enter your credentials</p>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div
+      class="form-group"
+      [class.error]="
+        loginForm.get('username')?.invalid && loginForm.get('username')?.touched
+      "
+    >
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input
+          matInput
+          formControlName="username"
+          type="text"
+          autocomplete="username"
+        />
+      </mat-form-field>
+      <div
+        class="error-message"
+        *ngIf="
+          loginForm.get('username')?.invalid &&
+          loginForm.get('username')?.touched
+        "
+      >
+        Username không hợp lệ
+      </div>
+    </div>
+
+    <div
+      class="form-group"
+      [class.error]="
+        loginForm.get('password')?.invalid && loginForm.get('password')?.touched
+      "
+    >
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="togglePassword()"
+        >
+          <mat-icon>{{
+            hidePassword ? "visibility_off" : "visibility"
+          }}</mat-icon>
+        </button>
+      </mat-form-field>
+      <div
+        class="error-message"
+        *ngIf="
+          loginForm.get('password')?.invalid &&
+          loginForm.get('password')?.touched
+        "
+      >
+        Mật khẩu không hợp lệ
+      </div>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      class="login-btn"
+      [disabled]="isLoading"
+    >
+      <span *ngIf="!isLoading">SIGN IN</span>
+      <mat-progress-spinner
+        *ngIf="isLoading"
+        mode="indeterminate"
+        diameter="20"
+      ></mat-progress-spinner>
+    </button>
+  </form>
+
+  <div class="divider"><span>OR</span></div>
+
+  <div class="social-login">
+    <button mat-stroked-button type="button" (click)="socialLogin('Google')">
+      GOOGLE
+    </button>
+    <button mat-stroked-button type="button" (click)="socialLogin('GitHub')">
+      GITHUB
+    </button>
+  </div>
+
+  <div class="signup-link">
+    <span>No account? </span>
+    <a href="#">Create one</a>
+  </div>
+</div> -->
+<div class="login-container">
+  <div class="login-card">
+    <!-- Header -->
+    <div class="login-header">
+      <div class="logo"><div class="logo-square"></div></div>
+      <h2>Sign In</h2>
+      <p>Enter your credentials</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Username -->
+      <div
+        class="form-group"
+        [class.error]="
+          loginForm.get('username')?.invalid &&
+          loginForm.get('username')?.touched
+        "
+      >
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+          />
+        </mat-form-field>
+        <span
+          class="error-message"
+          *ngIf="
+            loginForm.get('username')?.invalid &&
+            loginForm.get('username')?.touched
+          "
+        >
+          Username không hợp lệ
+        </span>
+      </div>
+
+      <!-- Password -->
+      <div
+        class="form-group"
+        [class.error]="
+          loginForm.get('password')?.invalid &&
+          loginForm.get('password')?.touched
+        "
+      >
+        <mat-form-field
+          appearance="outline"
+          class="full-width password-wrapper"
+        >
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePassword()"
+          >
+            <mat-icon>{{
+              hidePassword ? "visibility_off" : "visibility"
+            }}</mat-icon>
+          </button>
+        </mat-form-field>
+        <span
+          class="error-message"
+          *ngIf="
+            loginForm.get('password')?.invalid &&
+            loginForm.get('password')?.touched
+          "
+        >
+          Mật khẩu không hợp lệ
+        </span>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="login-btn"
+        [disabled]="isLoading"
+      >
+        <span *ngIf="!isLoading">SIGN IN</span>
+        <mat-progress-spinner
+          *ngIf="isLoading"
+          diameter="20"
+          mode="indeterminate"
+        ></mat-progress-spinner>
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider"><span>OR</span></div>
+
+    <!-- Social login -->
+    <div class="social-login">
+      <button mat-stroked-button type="button" (click)="socialLogin('Google')">
+        GOOGLE
+      </button>
+      <button mat-stroked-button type="button" (click)="socialLogin('GitHub')">
+        GITHUB
+      </button>
+    </div>
+
+    <!-- Signup -->
+    <div class="signup-link">
+      <span>No account? </span><a href="#">Create one</a>
+    </div>
+  </div>
+</div>

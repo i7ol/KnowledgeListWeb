@@ -1,0 +1,103 @@
+<header-layout (search)="onHeaderSearch($event)"></header-layout>
+
+<h1 class="brutalist-title">Danh Sách Kiến Thức</h1>
+<div *ngIf="isSearching; else fullList">
+  <h2 class="text-center mt-3">Kết quả tìm kiếm cho "{{ keyword }}"</h2>
+  <div class="brutalist-table-container">
+    <table class="brutalist-table">
+      <thead>
+        <tr>
+          <th *ngFor="let column of columns">{{ column.label }}</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let k of kienThucs">
+          <td>{{ k.tenKienThuc }}</td>
+          <td>{{ k.moTa || "-" }}</td>
+          <td>{{ k.ngayGioBatDau || "-" }}</td>
+          <td>{{ k.ngayGioKetThuc || "-" }}</td>
+          <td>{{ k.coThich ? "Có" : "Không" }}</td>
+          <td>{{ mapDoHungThu(k.doHungThu) }}</td>
+          <td>{{ k.danhGia || "-" }}</td>
+          <td>{{ k.createdAt }}</td>
+          <td>{{ k.updatedAt }}</td>
+          <td class="action-buttons">
+            <button
+              class="brutalist-btn brutalist-btn-warning"
+              (click)="updateKT(k.id!)"
+            >
+              Update
+            </button>
+            <button
+              class="brutalist-btn brutalist-btn-danger"
+              (click)="deleteKT(k.id!)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⚡ Nếu không tìm kiếm -->
+<ng-template #fullList>
+  <div class="brutalist-table-container">
+    <table class="brutalist-table">
+      <thead>
+        <tr>
+          <th *ngFor="let column of columns">{{ column.label }}</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let k of kienThucs">
+          <td>{{ k.tenKienThuc }}</td>
+          <td>{{ k.moTa || "-" }}</td>
+          <td>{{ k.ngayGioBatDau || "-" }}</td>
+          <td>{{ k.ngayGioKetThuc || "-" }}</td>
+          <td>{{ k.coThich ? "Có" : "Không" }}</td>
+          <td>{{ mapDoHungThu(k.doHungThu) }}</td>
+          <td>{{ k.danhGia || "-" }}</td>
+          <td>{{ k.createdAt }}</td>
+          <td>{{ k.updatedAt }}</td>
+          <td class="action-buttons">
+            <button
+              class="brutalist-btn brutalist-btn-warning"
+              (click)="updateKT(k.id!)"
+            >
+              Update
+            </button>
+            <button
+              class="brutalist-btn brutalist-btn-danger"
+              (click)="deleteKT(k.id!)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 📜 Phân trang -->
+  <div class="flex flex-col items-center">
+    <mat-paginator
+      [length]="totalItems"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPageChange($event)"
+      class="brutalist-paginator"
+    ></mat-paginator>
+
+    <button
+      class="brutalist-btn brutalist-btn-green flex items-center gap-2 mt-2 mb-5"
+      (click)="createKT()"
+    >
+      <span class="material-icons text-sm">add</span>
+      Add New
+    </button>
+  </div>
+</ng-template>

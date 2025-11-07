@@ -1,0 +1,22 @@
+@layer components {
+  .footer {
+    @apply bg-white pt-10 pr-20 font-sans text-gray-700 mt-5;
+  }
+  .footer-top {
+    @apply flex justify-around items-center flex-wrap;
+  }
+  .footer-logo {
+    @apply w-20 mb-5;
+  }
+  .footer-nav {
+    @apply flex flex-wrap justify-center gap-5;
+  }
+  @layer base {
+    a {
+      @apply text-gray-700 font-medium mr-3 transition ease-in-out duration-700 hover:text-pink-500;
+    }
+    hr {
+      @apply mt-7 mr-0 border border-gray-400;
+    }
+  }
+}

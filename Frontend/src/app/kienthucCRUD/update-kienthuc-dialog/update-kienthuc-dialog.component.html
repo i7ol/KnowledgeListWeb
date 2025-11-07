@@ -1,0 +1,116 @@
+<div class="brutalist-dialog">
+  <div class="dialog-header">
+    <h2>Update Kiến Thức</h2>
+    <p>Điền thông tin bên dưới để cập nhật</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="dialog-form">
+    <mat-dialog-content>
+      <div class="form-group">
+        <label for="tenKienThuc">Tên kiến thức</label>
+        <div class="input-wrapper">
+          <input id="tenKienThuc" type="text" formControlName="tenKienThuc" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="moTa">Mô tả</label>
+        <div class="input-wrapper">
+          <input id="moTa" type="text" formControlName="moTa" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ngayGioBatDau">Ngày học</label>
+        <div class="input-wrapper">
+          <input
+            id="ngayGioBatDau"
+            type="datetime-local"
+            formControlName="ngayGioBatDau"
+          />
+        </div>
+        <span
+          class="error-message"
+          *ngIf="
+            form.errors?.dateRangeInvalid &&
+            (form.get('ngayGioBatDau')?.touched ||
+              form.get('ngayGioKetThuc')?.touched)
+          "
+        >
+          Ngày bắt đầu không được lớn hơn ngày kết thúc
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="ngayGioKetThuc">Ngày học xong</label>
+        <div class="input-wrapper">
+          <input
+            id="ngayGioKetThuc"
+            type="datetime-local"
+            formControlName="ngayGioKetThuc"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="coThich">Thích</label>
+        <div class="input-wrapper">
+          <select id="coThich" formControlName="coThich">
+            <option *ngFor="let opt of coThichOptions" [value]="opt.value">
+              {{ opt.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="doHungThu">Độ hứng thú</label>
+        <div class="input-wrapper">
+          <select id="doHungThu" formControlName="doHungThu">
+            <option *ngFor="let opt of doHungThuOptions" [value]="opt.value">
+              {{ opt.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="danhGia">Đánh giá</label>
+        <div class="input-wrapper">
+          <input
+            id="danhGia"
+            type="number"
+            formControlName="danhGia"
+            min="0"
+            max="100"
+            step="1"
+          />
+        </div>
+        <span
+          class="error-message"
+          *ngIf="form.get('danhGia')?.hasError('required')"
+        >
+          Vui lòng nhập đánh giá
+        </span>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="dialog-actions">
+      <button
+        type="button"
+        mat-button
+        class="brutalist-btn brutalist-btn-danger"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        mat-flat-button
+        class="brutalist-btn brutalist-btn-green"
+      >
+        Save
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

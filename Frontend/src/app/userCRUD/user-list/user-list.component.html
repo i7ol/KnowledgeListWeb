@@ -1,0 +1,53 @@
+<header-layout></header-layout>
+
+<h1 class="brutalist-title">Danh Sách Người Dùng</h1>
+
+<div class="brutalist-table-container">
+  <table class="brutalist-table">
+    <thead>
+      <tr>
+        <th *ngFor="let column of columns">{{ column.label }}</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.userId }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.firstname || "-" }}</td>
+        <td>{{ user.lastname || "-" }}</td>
+        <td>{{ user.dob | momentFormat : "DD/MM/YYYY" }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td>{{ user.address }}</td>
+        <td>{{ getRolesString(user) }}</td>
+
+        <td class="action-buttons">
+          <button
+            class="brutalist-btn brutalist-btn-warning"
+            (click)="updateUser(user.userId!)"
+          >
+            Update
+          </button>
+          <button
+            class="brutalist-btn brutalist-btn-danger"
+            (click)="deleteUser(user.userId!)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 📜 Nút thêm mới -->
+<div class="flex flex-col items-center">
+  <button
+    class="brutalist-btn brutalist-btn-green flex items-center gap-2 mt-2 mb-5"
+    (click)="createUser()"
+  >
+    <span class="material-icons text-sm">add</span>
+    Add New
+  </button>
+</div>

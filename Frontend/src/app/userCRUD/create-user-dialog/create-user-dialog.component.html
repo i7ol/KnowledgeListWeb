@@ -1,0 +1,80 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="brutalist-dialog-form">
+  <h2 class="brutalist-dialog-title">Tạo Người Dùng Mới</h2>
+
+  <div class="brutalist-dialog-content">
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="username" required />
+      </div>
+      <span
+        class="error-message"
+        *ngIf="form.get('username')?.hasError('required')"
+      >
+        Vui lòng nhập username
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="input-wrapper">
+        <input type="password" formControlName="password" required />
+      </div>
+      <span
+        class="error-message"
+        *ngIf="form.get('password')?.hasError('required')"
+      >
+        Vui lòng nhập password
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Họ</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="firstname" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tên</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="lastname" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Ngày sinh</label>
+      <div class="input-wrapper">
+        <input type="date" formControlName="dob" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <div class="input-wrapper">
+        <input type="email" formControlName="email" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Số điện thoại</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="phone" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Địa chỉ</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="address" />
+      </div>
+    </div>
+  </div>
+
+  <div class="brutalist-dialog-actions">
+    <button type="button" class="dialog-btn danger" (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" class="dialog-btn success">Save</button>
+  </div>
+</form>

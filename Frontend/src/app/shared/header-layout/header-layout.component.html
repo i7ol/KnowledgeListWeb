@@ -1,0 +1,67 @@
+<header class="brutalist-header">
+  <nav class="brutalist-nav">
+    <div class="brutalist-logo">
+      <span class="brutalist-brand">RUN</span>
+    </div>
+
+    <ul class="brutalist-menu">
+      <li>
+        <a
+          routerLink="/users"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >User List</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/kienthuc"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Kien Thuc List</a
+        >
+      </li>
+    </ul>
+
+    <div class="brutalist-actions">
+      <div class="brutalist-search-container">
+        <!-- Cat animation nằm bên ngoài wrapper -->
+        <ng-lottie
+          [options]="catAnimation"
+          width="90px"
+          height="90px"
+          class="cat-animation"
+        ></ng-lottie>
+
+        <div class="brutalist-search-wrapper">
+          <input
+            type="text"
+            class="brutalist-search-input"
+            [(ngModel)]="searchText"
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            (keyup.enter)="onSearch()"
+            [placeholder]="placeholderText"
+          />
+          <button class="search-btn" (click)="onSearch()">Tìm</button>
+        </div>
+      </div>
+      <!-- <app-search-animation></app-search-animation> -->
+      <button
+        *ngIf="!authService.isLoggedIn()"
+        (click)="openLoginDialog()"
+        class="brutalist-btn"
+      >
+        Login
+      </button>
+
+      <button
+        *ngIf="authService.isLoggedIn()"
+        (click)="logout()"
+        class="brutalist-btn logout"
+      >
+        Logout
+      </button>
+    </div>
+  </nav>
+</header>

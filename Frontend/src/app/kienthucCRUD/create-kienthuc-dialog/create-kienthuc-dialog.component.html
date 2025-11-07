@@ -1,0 +1,86 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="brutalist-dialog-form">
+  <h2 class="brutalist-dialog-title">Kiến Thức Mới</h2>
+
+  <div class="brutalist-dialog-content">
+    <div class="form-group">
+      <label class="form-label">Tên kiến thức</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="tenKienThuc" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mô tả</label>
+      <div class="input-wrapper">
+        <input type="text" formControlName="moTa" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Ngày học</label>
+      <div class="input-wrapper">
+        <input type="datetime-local" formControlName="ngayGioBatDau" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Ngày học xong</label>
+      <div class="input-wrapper">
+        <input type="datetime-local" formControlName="ngayGioKetThuc" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Thích</label>
+      <div class="input-wrapper">
+        <select formControlName="coThich">
+          <option *ngFor="let opt of coThichOptions" [value]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Độ hứng thú</label>
+      <div class="input-wrapper">
+        <select formControlName="doHungThu">
+          <option *ngFor="let opt of doHungThuOptions" [value]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div
+      class="form-group"
+      [class.error]="
+        form.get('danhGia')?.invalid && form.get('danhGia')?.touched
+      "
+    >
+      <label class="form-label">Đánh giá</label>
+      <div class="input-wrapper">
+        <input
+          type="number"
+          formControlName="danhGia"
+          min="0"
+          max="100"
+          step="1"
+        />
+      </div>
+      <span
+        class="error-message"
+        *ngIf="form.get('danhGia')?.hasError('required')"
+      >
+        Vui lòng nhập đánh giá
+      </span>
+    </div>
+  </div>
+
+  <div class="brutalist-dialog-actions">
+    <button type="button" class="dialog-btn danger" (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" class="dialog-btn success">Save</button>
+  </div>
+</form>

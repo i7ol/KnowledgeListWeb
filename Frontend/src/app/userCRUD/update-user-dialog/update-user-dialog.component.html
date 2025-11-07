@@ -1,0 +1,169 @@
+<!-- <h1 class="font-mono text-blue-500 items-center justify-center flex">
+  Update User - {{ data.user.username }}
+</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Firstname</mat-label>
+      <input matInput formControlName="firstname" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Lastname</mat-label>
+      <input matInput formControlName="lastname" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Date of Birth</mat-label>
+      <input matInput type="date" formControlName="dob" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" />
+      <mat-error *ngIf="form.get('email')?.hasError('required')">
+        Email là bắt buộc
+      </mat-error>
+      <mat-error *ngIf="form.get('email')?.hasError('email')">
+        Email không hợp lệ
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="phone" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Address</mat-label>
+      <input matInput formControlName="address" />
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">Update</button>
+  </mat-dialog-actions>
+</form> -->
+<div class="brutalist-dialog">
+  <div class="dialog-header">
+    <h2>Update User</h2>
+    <p>Điền thông tin bên dưới để cập nhật người dùng</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="dialog-form">
+    <mat-dialog-content>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Nhập mật khẩu"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="firstname">Firstname</label>
+        <div class="input-wrapper">
+          <input
+            id="firstname"
+            type="text"
+            formControlName="firstname"
+            placeholder="Tên đầu"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="lastname">Lastname</label>
+        <div class="input-wrapper">
+          <input
+            id="lastname"
+            type="text"
+            formControlName="lastname"
+            placeholder="Tên cuối"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <div class="input-wrapper">
+          <input id="dob" type="date" formControlName="dob" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrapper">
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="example@email.com"
+          />
+        </div>
+        <span
+          class="error-message"
+          *ngIf="form.get('email')?.hasError('required')"
+        >
+          Email là bắt buộc
+        </span>
+        <span class="error-message" *ngIf="form.get('email')?.hasError('email')">
+          Email không hợp lệ
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <div class="input-wrapper">
+          <input
+            id="phone"
+            type="text"
+            formControlName="phone"
+            placeholder="Số điện thoại"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <div class="input-wrapper">
+          <input
+            id="address"
+            type="text"
+            formControlName="address"
+            placeholder="Địa chỉ"
+          />
+        </div>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="dialog-actions">
+      <button
+        type="button"
+        mat-button
+        class="brutalist-btn brutalist-btn-danger"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        mat-flat-button
+        class="brutalist-btn brutalist-btn-green"
+      >
+        Update
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>
